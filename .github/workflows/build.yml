@@ -16,13 +16,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Unzip & Build APK
         run: |
           unzip -q S2Panel_v4.3_fixed.zip
           cd S2Panel_v4.3
+          SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n1)"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
           chmod +x build_apk.sh
           bash build_apk.sh
 
