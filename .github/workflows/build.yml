@@ -18,7 +18,7 @@ jobs:
 
       - name: Unzip & Build APK
         run: |
-          unzip -q S2Panel_v4.3_fixed.zip
+          unzip -q -o S2Panel_v4.3_fixed-v9.zip
           cd S2Panel_v4.3
           SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n1)"
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
